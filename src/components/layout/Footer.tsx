@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, MapPin, Phone, MessageSquare } from "lucide-react";
 import { companyConfig } from "@/config/company";
 import { footerQuickLinks, footerServiceLinks } from "@/config/navigation";
@@ -17,8 +18,14 @@ export function Footer() {
           {/* Brand Column */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-corporate-blue font-heading text-sm font-extrabold text-gold">
-                CWSL
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-white p-0.5 shadow-xs">
+                <Image
+                  src={companyConfig.images.logo}
+                  alt="Community Workforce Solutions Liberia Incorporated Logo"
+                  fill
+                  sizes="48px"
+                  className="object-contain"
+                />
               </div>
               <div>
                 <p className="font-heading text-base font-bold leading-tight text-white">

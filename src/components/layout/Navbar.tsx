@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, Phone, Mail, MapPin } from "lucide-react";
 import { mainNavLinks } from "@/config/navigation";
@@ -49,10 +50,17 @@ export function Navbar() {
       {/* Main Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-border-subtle bg-white/95 backdrop-blur-md">
         <Container className="flex h-20 items-center justify-between gap-4">
-          {/* Brand Mark */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy font-heading text-base font-extrabold tracking-tight text-gold shadow-xs transition-transform group-hover:scale-105">
-              CWSL
+          {/* Official Brand Logo */}
+          <Link href="/" className="group flex items-center gap-3">
+            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-border-subtle bg-white shadow-xs transition-transform group-hover:scale-105">
+              <Image
+                src={companyConfig.images.logo}
+                alt="Community Workforce Solutions Liberia Incorporated Logo"
+                fill
+                priority
+                sizes="48px"
+                className="object-contain p-0.5"
+              />
             </div>
             <div className="leading-tight">
               <span className="block font-heading text-base font-bold text-navy sm:text-lg">
@@ -78,7 +86,7 @@ export function Navbar() {
                   className={cn(
                     "relative rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
                     isActive
-                      ? "text-navy font-semibold"
+                      ? "font-semibold text-navy"
                       : "text-muted-text hover:text-navy"
                   )}
                 >
