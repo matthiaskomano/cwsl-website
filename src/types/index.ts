@@ -65,6 +65,23 @@ export interface LeadershipMember {
   isExecutive?: boolean;
 }
 
+export type GalleryCategory =
+  | "All"
+  | "Field Operations"
+  | "Workforce Training"
+  | "Community Engagement"
+  | "Site Mobilization";
+
+export interface GalleryItem {
+  id: string;
+  title: string;
+  category: Exclude<GalleryCategory, "All">;
+  location: string;
+  date?: string;
+  image: string;
+  description: string;
+}
+
 export interface ContactFormPayload {
   fullName: string;
   email: string;

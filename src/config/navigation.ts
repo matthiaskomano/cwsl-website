@@ -5,6 +5,7 @@ export const mainNavLinks: NavItem[] = [
   { label: "About Us", href: "/about" },
   { label: "Our Services", href: "/services" },
   { label: "Community Impact", href: "/community-impact" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -13,6 +14,7 @@ export const footerQuickLinks: NavItem[] = [
   { label: "About CWSL", href: "/about" },
   { label: "Our Services", href: "/services" },
   { label: "Community Impact", href: "/community-impact" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Contact Us", href: "/contact" },
 ];
 
