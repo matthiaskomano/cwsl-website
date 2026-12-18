@@ -57,6 +57,14 @@ export interface ImpactPillar {
   icon: IconName;
 }
 
+export interface LeadershipMember {
+  name: string;
+  credentials?: string;
+  role: string;
+  image: string;
+  isExecutive?: boolean;
+}
+
 export interface ContactFormPayload {
   fullName: string;
   email: string;

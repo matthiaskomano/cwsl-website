@@ -16,6 +16,11 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const executive = aboutContent.leadership.find((member) => member.isExecutive);
+  const managementTeam = aboutContent.leadership.filter(
+    (member) => !member.isExecutive
+  );
+
   return (
     <>
       <PageHeader
@@ -150,6 +155,84 @@ export default function AboutPage() {
                 </div>
               );
             })}
+          </div>
+        </Container>
+      </section>
+
+      {/* Leadership Structure */}
+      <section id="leadership" className="bg-light-gray py-20 sm:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Leadership Structure"
+            title="Meet Our Executive &amp; Management Team"
+            description="Experienced Liberian leaders driving operational accountability, legal compliance, financial stewardship, and community trust."
+            align="center"
+          />
+
+          {/* Executive Tier (CEO) */}
+          {executive && (
+            <div className="mx-auto mt-14 max-w-md">
+              <article className="overflow-hidden rounded-2xl border-2 border-gold/60 bg-white shadow-md transition-shadow hover:shadow-lg">
+                <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-navy">
+                  <Image
+                    src={executive.image}
+                    alt={`${executive.name} — ${executive.role}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 448px"
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute top-4 left-4 rounded-full bg-navy/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold backdrop-blur-xs">
+                    Executive Leadership
+                  </div>
+                </div>
+                <div className="border-t-2 border-gold p-6 text-center">
+                  <h3 className="font-heading text-xl font-bold text-navy">
+                    {executive.name}
+                  </h3>
+                  {executive.credentials && (
+                    <p className="mt-1 text-xs font-semibold tracking-wide text-corporate-blue">
+                      {executive.credentials}
+                    </p>
+                  )}
+                  <p className="mt-2 text-sm font-medium text-muted-text">
+                    {executive.role}
+                  </p>
+                </div>
+              </article>
+            </div>
+          )}
+
+          {/* Management Team Tier */}
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {managementTeam.map((member) => (
+              <article
+                key={member.name}
+                className="group overflow-hidden rounded-xl border border-border-subtle bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-corporate-blue/40 hover:shadow-md"
+              >
+                <div className="relative aspect-[4/4.5] w-full overflow-hidden bg-navy/5">
+                  <Image
+                    src={member.image}
+                    alt={`${member.name} — ${member.role}`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="border-t border-border-subtle p-5 text-center">
+                  <h3 className="font-heading text-base font-bold text-navy">
+                    {member.name}
+                  </h3>
+                  {member.credentials && (
+                    <p className="mt-1 text-xs font-semibold text-corporate-blue">
+                      {member.credentials}
+                    </p>
+                  )}
+                  <p className="mt-2 text-xs font-medium uppercase tracking-wider text-muted-text">
+                    {member.role}
+                  </p>
+                </div>
+              </article>
+            ))}
           </div>
         </Container>
       </section>

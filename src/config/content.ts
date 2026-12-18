@@ -1,4 +1,9 @@
-import type { CoreValue, ImpactPillar, WhyChooseItem } from "@/types";
+import type {
+  CoreValue,
+  ImpactPillar,
+  LeadershipMember,
+  WhyChooseItem,
+} from "@/types";
 
 export const homeContent = {
   hero: {
@@ -128,6 +133,38 @@ export const aboutContent = {
       icon: "Award",
     },
   ] satisfies CoreValue[],
+  leadership: [
+    {
+      name: "Mr. E. Chris Goffason Jr.",
+      credentials: "BSc, M.Ed.",
+      role: "Chief Executive Officer",
+      image: "/images/leadership/chris-goffason.jpg",
+      isExecutive: true,
+    },
+    {
+      name: "Mr. Lawrence T. Gwen",
+      credentials: "AA, BSc.",
+      role: "General Administrator",
+      image: "/images/leadership/lawrence-gwen.jpg",
+    },
+    {
+      name: "Mr. Jeremiah M. Hina",
+      credentials: "BBA.",
+      role: "Chief Financial Officer",
+      image: "/images/leadership/jeremiah-hina.jpg",
+    },
+    {
+      name: "Mr. Austin Gray",
+      credentials: "LL.B. (Bachelor of Laws)",
+      role: "Legal Adviser",
+      image: "/images/leadership/austin-gray.jpg",
+    },
+    {
+      name: "Hajar Kamara",
+      role: "Procurement Officer",
+      image: "/images/leadership/hajar-kamara.jpg",
+    },
+  ] satisfies LeadershipMember[],
   localCommitment:
     "CWSL is firmly dedicated to maximizing Liberian participation across industrial, mining, and commercial sectors. By identifying, preparing, and placing local workers into structured roles, we help companies meet local content objectives while keeping economic value circulating within Liberian families and communities.",
   areasOfOperation: [
